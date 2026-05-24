@@ -1,0 +1,358 @@
+{
+  "dGVZwyq5tV": {
+    "label": "strong_accept",
+    "panels": [
+      {
+        "decision": "ACCEPT",
+        "aggregate_pressure": "medium",
+        "decision_rationale": "",
+        "meta_review": "",
+        "contribution_type": "mixed",
+        "required_criteria": [
+          {
+            "criterion": "Effectiveness on the target objective",
+            "why_required": "For a methodological/algorithmic contribution, the paper must show that the proposed method actually induces substantial activation sparsity while preserving model quality to a practically acceptable degree."
+          },
+          {
+            "criterion": "Practical efficiency gains",
+            "why_required": "Because the core value proposition is deployment benefit, the paper must demonstrate real inference improvements such as decoding speedup, memory or throughput gains, not just sparsity statistics."
+          },
+          {
+            "criterion": "Comparison to relevant baselines",
+            "why_required": "A new post-hoc sparsification method must be evaluated against prior activation-sparsity approaches, dense inference, and other efficiency techniques to establish relative advantage."
+          },
+          {
+            "criterion": "Generality across models and settings",
+            "why_required": "Since the claim is that the method broadly applies to modern LLMs without retraining, evaluation should cover multiple architectures, scales, and inference regimes."
+          },
+          {
+            "criterion": "Ablation and sensitivity analysis",
+            "why_required": "Because the method is intentionally simple, it is important to isolate which design choices matter, including threshold selection, sparsity levels, layerwise behavior, and quality-efficiency tradeoffs."
+          },
+          {
+            "criterion": "Compatibility with existing deployment techniques",
+            "why_required": "The paper claims interoperability with quantization and sparse kernels, so evaluation should verify that the method composes well with standard inference optimizations."
+          },
+          {
+            "criterion": "Robustness and failure-case characterization",
+            "why_required": "For an empirical systems-oriented method, it is necessary to identify where quality degrades, which tasks are most sensitive, and whether gains hold consistently across workloads."
+          },
+          {
+            "criterion": "Implementation realism and reproducibility",
+            "why_required": "Training-free deployment methods are valuable only if others can reproduce them in realistic settings, including kernel assumptions, hardware details, and measurement methodology."
+          }
+        ],
+        "criterion_relevant_claims": [
+          "Practical relevance is strong.",
+          "Broad applicability.",
+          "Simplicity.",
+          "Efficiency results are meaningful.",
+          "Compatibility with quantization.",
+          "Clear positioning relative to prior work.",
+          "Risk of sensitivity to thresholds.",
+          "Simple and training-free.",
+          "Potentially practical.",
+          "Broader applicability than prior work.",
+          "System-aware framing.",
+          "Likely underpowered baselines.",
+          "Clear practical motivation.",
+          "Systems relevance.",
+          "Empirical framing is grounded in activation statistics."
+        ],
+        "criterion_irrelevant_claims": [
+          "Novelty is moderate.",
+          "Limited theoretical justification.",
+          "Potential quality/speed tradeoff not fully resolved.",
+          "Weak novelty.",
+          "Insufficient motivation for why this should work.",
+          "Evaluation scope seems narrow.",
+          "Insufficient theoretical justification for the pruning rule.",
+          "No rigorous guarantee on accuracy degradation.",
+          "Distributional observations are not enough to support the method."
+        ],
+        "reviewer_tendencies": {
+          "neutral": {
+            "severity_bias": "neutral",
+            "reasoning": "The reviewer provides a balanced assessment with both positive and negative claims without extreme language."
+          },
+          "harsh": {
+            "severity_bias": "escalates",
+            "reasoning": "The reviewer uses strong language to describe issues, indicating a tendency to escalate severity."
+          },
+          "theoretical": {
+            "severity_bias": "neutral",
+            "reasoning": "The reviewer presents a mix of positive and negative claims with a focus on theoretical aspects without extreme language."
+          }
+        },
+        "n_claims_total": 24,
+        "n_relevant": 15,
+        "n_irrelevant": 9,
+        "panel": [
+          "neutral",
+          "harsh",
+          "theoretical"
+        ]
+      },
+      {
+        "decision": "ACCEPT",
+        "aggregate_pressure": "low",
+        "decision_rationale": "",
+        "meta_review": "",
+        "contribution_type": "mixed",
+        "required_criteria": [
+          {
+            "criterion": "Method clarity and reproducibility",
+            "why_required": "For a methodological/algorithmic contribution, the thresholding rule, placement, calibration procedure, and implementation details must be specified clearly enough for others to apply the method to existing models."
+          },
+          {
+            "criterion": "Novelty relative to prior sparsity methods",
+            "why_required": "Because sparsity itself is not new, the paper must establish what is genuinely new about applying simple magnitude-based activation thresholding training-free to modern LLMs and why this differs from prior ReLU-based or retraining-based approaches."
+          },
+          {
+            "criterion": "Empirical effectiveness on the claimed objective",
+            "why_required": "The core claim is practical activation sparsification with modest quality loss, so evaluation must show achieved sparsity levels and resulting accuracy/quality tradeoffs on relevant language modeling and downstream tasks."
+          },
+          {
+            "criterion": "Breadth of validation across models and settings",
+            "why_required": "Since the paper claims broad applicability to Llama-2/3 and Mistral without retraining, experiments should verify robustness across architectures, model scales, and inference regimes such as prefill and decoding."
+          },
+          {
+            "criterion": "Efficiency and systems-level impact",
+            "why_required": "Because the value proposition includes real inference acceleration, the paper must measure wall-clock latency, throughput, kernel efficiency, and end-to-end speedups rather than relying only on sparsity percentages or FLOP proxies."
+          },
+          {
+            "criterion": "Quality-efficiency tradeoff analysis",
+            "why_required": "A practical post-hoc method is only useful if users can understand how sparsity thresholds affect degradation versus speed gains, so the paper should characterize the Pareto frontier and operating points."
+          },
+          {
+            "criterion": "Comparison to strong baselines",
+            "why_required": "To justify the contribution, TALS must be compared against dense inference, prior activation sparsity methods, and other efficiency techniques under matched settings."
+          },
+          {
+            "criterion": "Ablation and sensitivity studies",
+            "why_required": "Given the simplicity of the method, it is important to test whether performance depends on threshold choice, layerwise application, token position, calibration data, or interaction with quantization and sparse kernels."
+          },
+          {
+            "criterion": "Compatibility and composability",
+            "why_required": "The paper explicitly claims compatibility with weight quantization and sparse kernels, so evaluation should verify that the method composes with these techniques without negating gains or causing instability."
+          },
+          {
+            "criterion": "Practical significance",
+            "why_required": "For an empirical systems-oriented contribution, reported gains must be large and consistent enough to matter in realistic deployment scenarios, not just statistically detectable."
+          }
+        ],
+        "criterion_relevant_claims": [],
+        "criterion_irrelevant_claims": [],
+        "reviewer_tendencies": {},
+        "n_claims_total": 0,
+        "n_relevant": 0,
+        "n_irrelevant": 0,
+        "panel": [
+          "neutral",
+          "advocate",
+          "pragmatic"
+        ]
+      }
+    ]
+  },
+  "hwSmPOAmhk": {
+    "label": "strong_accept",
+    "panels": [
+      {
+        "decision": "ACCEPT",
+        "aggregate_pressure": "low",
+        "decision_rationale": "",
+        "meta_review": "",
+        "contribution_type": "theoretical",
+        "required_criteria": [
+          {
+            "criterion": "Novelty of theoretical insight",
+            "why_required": "For a theoretical paper, the main contribution must provide a genuinely new conceptual or analytical perspective beyond existing interpretations of transformers and associative memory."
+          },
+          {
+            "criterion": "Clarity and precision of problem formulation",
+            "why_required": "Theoretical claims can only be assessed if the setting, assumptions, task definition, and objects of analysis are stated unambiguously."
+          },
+          {
+            "criterion": "Correctness and rigor of proofs",
+            "why_required": "The value of a theoretical contribution depends fundamentally on whether its theorems, constructions, and derivations are logically sound and complete."
+          },
+          {
+            "criterion": "Significance of the theoretical results",
+            "why_required": "Even correct theory should establish results that matter, such as meaningful capacity scaling, recovery guarantees, or optimization behavior relevant to transformer memory."
+          },
+          {
+            "criterion": "Reasonableness and necessity of assumptions",
+            "why_required": "Theoretical guarantees are only persuasive if their assumptions are clearly justified and not so restrictive that they undermine relevance."
+          },
+          {
+            "criterion": "Connection between theory and the motivating phenomenon",
+            "why_required": "Because the paper aims to explain factual recall in transformers, the theory should convincingly map back to transformer components and the intended memory interpretation."
+          },
+          {
+            "criterion": "Scope and limitations of applicability",
+            "why_required": "A theoretical paper should delineate where its guarantees apply, especially given the use of shallow architectures, synthetic tasks, and simplified optimization dynamics."
+          },
+          {
+            "criterion": "Supporting evidence or illustrative validation",
+            "why_required": "While not primarily empirical, theoretical work benefits from simulations or examples that demonstrate the constructions and help verify that the theory is informative in practice."
+          }
+        ],
+        "criterion_relevant_claims": [
+          "The paper's framing is intellectually appealing and reasonably novel.",
+          "Treating both attention and MLPs as interchangeable associative memories is a useful perspective.",
+          "The paper addresses an important and underexplored question.",
+          "The linear scaling result is a nice refinement of prior associative-memory-style analyses.",
+          "The novelty is moderate rather than revolutionary.",
+          "Factual recall and memorization in transformers are important topics.",
+          "The paper tries to connect storage capacity, expressivity, and optimization dynamics under a single abstraction.",
+          "The results are stated as clean capacity theorems with lower bounds and optimization analysis.",
+          "The synthetic task includes noise tokens and requires filtering relevant subject/relation tokens.",
+          "Interpreting either attention or the MLP as an associative memory could be a useful lens.",
+          "The novelty looks limited.",
+          "Much of the analysis depends on embeddings sampled uniformly at random from the sphere.",
+          "The paper gives a compelling theoretical account of factual recall in shallow transformers through the lens of associative memories.",
+          "Both self-attention and the MLP can act as storage mechanisms.",
+          "The optimization result on sequential learning dynamics is a nice complement to the expressivity theorems.",
+          "The results span associative memory capacity, transformer expressivity on a synthetic factual recall task, and optimization dynamics."
+        ],
+        "criterion_irrelevant_claims": [
+          "The paper’s strongest contribution is conceptual rather than empirical.",
+          "Combining associative memories and transformer interpretability to derive explicit storage and optimization statements for factual recall is a meaningful synthesis.",
+          "The sequential learning / 'hallucination' phase in the gradient flow analysis is a compelling dynamical story.",
+          "The paper’s claims align well with current interest in locating where facts live in transformer parameters.",
+          "The factual recall task is highly idealized.",
+          "The main message is conceptually plausible and fits a known line of work connecting transformers, memorization, and associative memory.",
+          "There is little indication that the paper compares against alternative explanations or existing mechanistic accounts of factual recall.",
+          "The paper is well-motivated, timely, and technically ambitious.",
+          "Showing linear scaling with parameter count, up to logarithmic factors, is a strong and intuitive benchmark.",
+          "The main theorems are on a carefully designed factual recall setup.",
+          "Random spherical embeddings and structured synthetic prompts are natural for theory.",
+          "Some constructions feel somewhat existential.",
+          "The role of constants/log factors is not fully transparent from the abstract-level description.",
+          "The optimization analysis is for a simplified linear attention model."
+        ],
+        "reviewer_tendencies": {
+          "novelty_focused": {
+            "severity_bias": "neutral",
+            "reasoning": "The reviewer provides a balanced view with both positive and negative comments, without extreme language."
+          },
+          "harsh": {
+            "severity_bias": "escalates",
+            "reasoning": "The reviewer emphasizes limitations and shortcomings, often using strong language to describe the novelty and analysis."
+          },
+          "advocate": {
+            "severity_bias": "underplays",
+            "reasoning": "The reviewer highlights strengths and downplays concerns, often framing issues as less significant."
+          }
+        },
+        "n_claims_total": 30,
+        "n_relevant": 16,
+        "n_irrelevant": 14,
+        "panel": [
+          "novelty_focused",
+          "harsh",
+          "advocate"
+        ]
+      },
+      {
+        "decision": "REJECT",
+        "aggregate_pressure": "high",
+        "decision_rationale": "",
+        "meta_review": "",
+        "contribution_type": "theoretical",
+        "required_criteria": [
+          {
+            "criterion": "Novelty of theoretical insight",
+            "why_required": "For a theoretical paper, the main value lies in whether it introduces a genuinely new conceptual lens or formal perspective beyond existing interpretations."
+          },
+          {
+            "criterion": "Clarity and significance of problem formulation",
+            "why_required": "Theoretical contributions must precisely define the setting, assumptions, and target question so readers can assess the scope and importance of the claims."
+          },
+          {
+            "criterion": "Correctness and rigor of proofs",
+            "why_required": "The central evaluation standard for theory papers is whether the theorems, constructions, and derivations are logically sound and mathematically justified."
+          },
+          {
+            "criterion": "Strength and relevance of assumptions",
+            "why_required": "The usefulness of a theoretical result depends on whether its assumptions are reasonable, explicit, and appropriately connected to the phenomena being explained."
+          },
+          {
+            "criterion": "Significance of theoretical results",
+            "why_required": "Results should matter substantively, such as establishing meaningful capacity scaling, recovery guarantees, or optimization behavior rather than only narrow technical statements."
+          },
+          {
+            "criterion": "Connection between theory and transformer behavior",
+            "why_required": "Because the paper aims to explain factual recall in transformers, the theory should map convincingly onto transformer components and not remain an abstract memory model detached from practice."
+          },
+          {
+            "criterion": "Interpretability and explanatory power",
+            "why_required": "A conceptual theory paper should be judged on whether it improves understanding of how and where transformers store facts, not only on formal derivations."
+          },
+          {
+            "criterion": "Scope, limitations, and boundary conditions",
+            "why_required": "Theory papers should clearly state where the guarantees apply, what simplifications are used, and which aspects of real models are not captured."
+          },
+          {
+            "criterion": "Supporting evidence for theoretical claims",
+            "why_required": "Even when the contribution is primarily theoretical, synthetic experiments or illustrative examples are needed to validate that the formal claims manifest in the intended setting."
+          }
+        ],
+        "criterion_relevant_claims": [
+          "The paper studies factual recall and memorization in transformers, which are important topics.",
+          "The paper tries to connect storage capacity, expressivity, and optimization dynamics under a single abstraction.",
+          "The results are stated as clean capacity theorems with lower bounds and optimization analysis.",
+          "The synthetic task includes noise tokens and requires filtering relevant subject/relation tokens.",
+          "Interpreting either attention or the MLP as an associative memory could be a useful lens.",
+          "The novelty looks limited.",
+          "There is little indication that the paper compares against alternative explanations or existing mechanistic accounts of factual recall.",
+          "Random embeddings assumption is a major crutch.",
+          "The work is mathematically coherent and likely advances theoretical understanding of memorization in transformers.",
+          "The paper gives clean scaling laws showing how many associations can be stored by linear and MLP associative memories.",
+          "The idea that a shallow transformer can trade off between self-attention and MLP weights as storage mechanisms is conceptually appealing.",
+          "The paper includes lower bounds and argues near-optimality up to log factors.",
+          "The sequential learning/hallucination dynamics in the simplified training model add some insight.",
+          "The framing around factual recall and associative memories connects well to ongoing mechanistic interpretability questions.",
+          "The main results are on a synthetic next-token task with hidden subject/relation tokens and random embeddings.",
+          "The paper appears to be largely theoretical; without experiments on actual transformers, it is hard to judge whether the proposed mechanism predicts or improves real behavior.",
+          "The capacity guarantees depend on explicit constructions and assumptions that are unlikely to be directly used in standard model training or deployment.",
+          "Random spherical embeddings, injectivity assumptions, and other assumptions reduce realism.",
+          "The paper aims to prove storage-capacity and optimization results.",
+          "Treating both self-attention and MLP blocks as associative memories is a principled framing.",
+          "The claim that capacity is linear in parameter count up to polylog factors suggests near-optimality.",
+          "The gradient-flow/sequential-learning analysis is a good addition.",
+          "The paper positions itself well relative to associative memory literature and recent mechanistic interpretability results on factual recall.",
+          "The factual recall task is carefully designed to match the intended mechanism, but the paper does not yet justify how representative it is of natural language factual recall.",
+          "Many claims rely on embeddings sampled uniformly from the sphere.",
+          "The lower bounds are described as matching up to log factors, but the broader optimality claim is narrow."
+        ],
+        "criterion_irrelevant_claims": [
+          "The work helps explain why storage capacity can scale well, but it does not show a method that improves factual accuracy, retrieval robustness, or parameter efficiency in practice."
+        ],
+        "reviewer_tendencies": {
+          "harsh": {
+            "severity_bias": "escalates",
+            "reasoning": "The reviewer uses strong language to express concerns, indicating a tendency to escalate the severity of issues."
+          },
+          "pragmatic": {
+            "severity_bias": "neutral",
+            "reasoning": "The reviewer maintains a balanced tone, providing both positive and negative feedback without excessive escalation or downplaying."
+          },
+          "theoretical": {
+            "severity_bias": "neutral",
+            "reasoning": "The reviewer presents a mix of positive and negative comments with a focus on theoretical aspects, showing a neutral evaluative tendency."
+          }
+        },
+        "n_claims_total": 27,
+        "n_relevant": 26,
+        "n_irrelevant": 1,
+        "panel": [
+          "harsh",
+          "pragmatic",
+          "theoretical"
+        ]
+      }
+    ]
+  }
+}

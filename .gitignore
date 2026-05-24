@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+.env.*
+
+# Output JSON files (large experiment results)
+*_results.json
+sage_output.json
+sage_fm_results.json
+panel_summary.json
+panel_summary_gemini.json
+reviews.json
+domain_labels.json
+domain_ar_results.json
+or_meta_cache.json
+ablation1_scaling.json
+ablation2_axis.json
+ci_results.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
